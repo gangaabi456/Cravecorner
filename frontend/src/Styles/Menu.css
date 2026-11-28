@@ -1,0 +1,246 @@
+.menu-page {
+    min-height: 100vh;
+}
+
+.menu-hero {
+    padding: 56px 24px 64px;
+    text-align: center;
+    background: var(--sand);
+    border-radius: 0 0 40px 40px;
+}
+
+.menu-hero h1 {
+    margin: 0 0 10px;
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 5vw, 3.8rem);
+    letter-spacing: -0.02em;
+}
+
+.menu-hero p {
+    margin: 0 0 28px;
+    color: var(--ink-soft);
+    font-size: 1.1rem;
+}
+
+.menu-search {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 6px 22px;
+    background: #fff;
+    border-radius: 999px;
+    box-shadow: 0 10px 28px rgba(59, 36, 23, 0.12);
+    transition: box-shadow 0.25s;
+}
+
+.menu-search:focus-within {
+    box-shadow: 0 0 0 3px var(--coral), 0 10px 28px rgba(59, 36, 23, 0.12);
+}
+
+.menu-search input {
+    flex: 1;
+    padding: 12px 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+}
+
+.menu-body {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 24px 32px;
+}
+
+.menu-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.menu-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.menu-chip {
+    padding: 10px 20px;
+    background: #fff;
+    border: 1.5px solid #f0d9c5;
+    border-radius: 999px;
+    color: var(--ink);
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s, transform 0.2s, border-color 0.2s;
+}
+
+.menu-chip:hover {
+    border-color: var(--coral);
+    transform: translateY(-2px);
+}
+
+.menu-chip.active {
+    background: var(--coral-dark);
+    border-color: var(--coral-dark);
+    color: #fff;
+}
+
+.menu-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+}
+
+.menu-check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--ink-soft);
+    cursor: pointer;
+}
+
+.menu-check input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--coral-dark);
+}
+
+.menu-controls select {
+    padding: 10px 16px;
+    background: #fff;
+    border: 1.5px solid #f0d9c5;
+    border-radius: 999px;
+    color: var(--ink);
+    font: inherit;
+    cursor: pointer;
+}
+
+.menu-chip:focus-visible,
+.menu-controls select:focus-visible,
+.menu-check input:focus-visible,
+.menu-reset:focus-visible {
+    outline: 3px solid var(--coral-dark);
+    outline-offset: 3px;
+}
+
+.menu-count {
+    margin: 28px 0 18px;
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 26px;
+}
+
+.menu-grid .food-card {
+    animation: menu-rise 0.5s both;
+    animation-delay: calc(var(--i) * 45ms);
+}
+
+.menu-skeleton {
+    height: 330px;
+    border-radius: 22px;
+    background: linear-gradient(90deg, #f6e4d2 25%, #fff1e3 50%, #f6e4d2 75%);
+    background-size: 200% 100%;
+    animation: menu-shimmer 1.4s infinite;
+}
+
+.menu-state {
+    padding: 56px 0;
+    text-align: center;
+    color: var(--ink-soft);
+}
+
+.menu-error {
+    color: var(--coral-dark);
+    font-weight: 500;
+}
+
+.menu-reset {
+    margin-top: 8px;
+    padding: 12px 24px;
+    background: var(--coral-dark);
+    border: none;
+    border-radius: 999px;
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.menu-reset:hover {
+    transform: translateY(-2px);
+}
+
+.menu-back {
+    margin-top: 48px;
+    text-align: center;
+}
+
+.menu-back a {
+    color: var(--ink-soft);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.menu-back a:hover {
+    color: var(--coral-dark);
+}
+
+@keyframes menu-rise {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes menu-shimmer {
+    to {
+        background-position: -200% 0;
+    }
+}
+
+@media (max-width: 640px) {
+    .menu-toolbar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+.menu-add {
+    display: inline-block;
+    margin-bottom: 22px;
+    padding: 10px 22px;
+    background: var(--ink);
+    border-radius: 999px;
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform 0.2s;
+}
+
+.menu-add:hover {
+    transform: translateY(-2px);
+}
+
+.menu-add:focus-visible {
+    outline: 3px solid var(--coral-dark);
+    outline-offset: 3px;
+}
